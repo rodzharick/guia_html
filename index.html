@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Canvas - Figuras Básicas</title>
+</head>
+<body onload="dibujar();">
+  <canvas id="miCanvas" width="400" height="300" style="border:1px solid black;">
+    Tu navegador no admite el elemento <canvas>.
+  </canvas>
+
+  <script>
+    function dibujar() {
+      const canvas = document.getElementById("miCanvas");
+      if (canvas.getContext) {
+        const ctx = canvas.getContext("2d");
+
+        // RECTÁNGULOS
+        ctx.fillRect(25, 25, 100, 100);    // Relleno
+        ctx.clearRect(45, 45, 60, 60);     // Limpia una zona
+        ctx.strokeRect(50, 50, 50, 50);    // Contorno
+
+        // TRIÁNGULO
+        ctx.beginPath();
+        ctx.moveTo(150, 150);
+        ctx.lineTo(200, 100);
+        ctx.lineTo(100, 100);
+        ctx.closePath();
+        ctx.stroke();
+
+        // CÍRCULO (cara sonriente)
+        ctx.beginPath();
+        ctx.arc(300, 100, 40, 0, Math.PI * 2, true); // cara
+        ctx.moveTo(320, 100);
+        ctx.arc(300, 100, 20, 0, Math.PI, false); // boca
+        ctx.moveTo(290, 90);
+        ctx.arc(285, 90, 3, 0, Math.PI * 2, true); // ojo izq
+        ctx.moveTo(315, 90);
+        ctx.arc(310, 90, 3, 0, Math.PI * 2, true); // ojo der
+        ctx.stroke();
+      }
+    }
+  </script>
+</body>
+</html>

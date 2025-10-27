@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Rebote Diagonal</title>
+</head>
+<body>
+  <canvas id="canvas" width="400" height="300" style="border:1px solid black;"></canvas>
+
+  <script>
+    const canvas = document.getElementById("canvas");
+    const ctx = canvas.getContext("2d");
+
+    let x = 50;
+    let y = 50;
+    let speedX = 3;
+    let speedY = 2;
+
+    function animateDiagonal() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = "red";
+      ctx.fillRect(x, y, 20, 20);
+
+      x += speedX;
+      y += speedY;
+
+      // Rebote
+      if (x + 20 > canvas.width || x < 0) speedX = -speedX;
+      if (y + 20 > canvas.height || y < 0) speedY = -speedY;
+
+      requestAnimationFrame(animateDiagonal);
+    }
+
+    animateDiagonal();
+  </script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Animación con Canvas</title>
+</head>
+<body>
+  <canvas id="canvas" width="400" height="200" style="border:1px solid black;"></canvas>
+
+  <script>
+    const canvas = document.getElementById("canvas");
+    const ctx = canvas.getContext("2d");
+    let x = 0;
+    const speed = 2;
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height); // Limpia
+      ctx.fillStyle = "green";
+      ctx.fillRect(x, 80, 20, 20); // Dibuja cuadrado
+      x += speed; // Mueve hacia la derecha
+
+      if (x > canvas.width) x = -20; // Reinicia al salir de pantalla
+      requestAnimationFrame(animate); // Repite animación
+    }
+
+    animate();
+  </script>
+</body>
+</html>
